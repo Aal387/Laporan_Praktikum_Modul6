@@ -1,26 +1,26 @@
-kode = input()
-pesan = input()
-bintang = 0
-pagar = 0
-if len(kode) == len(pesan):
-    # Bandingkan karakter per karakter
+kode = input().rstrip()
+pesan = input().rstrip()
+
+if len(kode) != len(pesan):
+    print("Panjang kalimat berbeda, pesan palsu")
+else:
+    hasil = ""
+    bintang = 0
+    pagar = 0
     for i in range(len(kode)):
         if kode[i] == pesan[i]:
-            if kode[i] == ' ':
-                print(" ", end='')
+            if kode[i] == " ":
+                hasil += " "
             else:
+                hasil += "*"
                 bintang += 1
-                print("*", end='')
         else:
+            hasil += "#"
             pagar += 1
-            print("#", end='')
-    # Output hasil
-    print()
-    print(f"* = {bintang}")
-    print(f"# = {pagar}")
+    print(hasil)
+    print("* =", bintang)
+    print("# =", pagar)
     if bintang >= pagar:
         print("Pesan Asli")
     else:
         print("Pesan Palsu")
-else:
-    print("Panjang kalimat berbeda, pesan palsu")
