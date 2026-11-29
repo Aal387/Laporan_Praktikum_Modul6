@@ -1,31 +1,16 @@
-ordo_matriks = int(input())
-matriks_A = []
-matriks_B = []
+n = int(input())
 
 print("Matriks A")
-for i in range(ordo_matriks):
-    baris = list(map(int, input().split()))
-    matriks_A.append(baris)
-
+A = [list(map(int, input().split())) for _ in range(n)]
 print("Matriks B")
-for i in range(ordo_matriks):
-    baris = list(map(int, input().split()))
-    matriks_B.append(baris)
+B = [list(map(int, input().split())) for _ in range(n)]
 
-print("\n\nMatriks AXB")
-matriks_hasil = []
-
-for i in range(ordo_matriks):
-    baris_hasil = []
-    for j in range(ordo_matriks):
-        tambah = 0
-        for k in range(ordo_matriks):
-            hasil = matriks_A[i][k] * matriks_B[k][j]
-            tambah = tambah + hasil
-        baris_hasil.append(tambah)
-    matriks_hasil.append(baris_hasil)
-
-for i in range(ordo_matriks):
-    for j in range(ordo_matriks):
-        print(matriks_hasil[i][j], end=' ')
-    print()
+print("Matriks AXB")
+for i in range(n):
+    baris = []
+    for j in range(n):
+        jumlah = 0
+        for k in range(n):
+            jumlah += A[i][k] * B[k][j]
+        baris.append(jumlah)
+    print(*baris)
