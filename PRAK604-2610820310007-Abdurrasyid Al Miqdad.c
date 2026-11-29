@@ -1,41 +1,49 @@
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
-int main(){
+void bacaBaris(char s[]) {
+    fgets(s, 200, stdin);
+    int p = strlen(s);
+    while (p > 0 && isspace((unsigned char)s[p - 1])) {
+        s[--p] = '\0';
+    }
+}
 
-    char kode[100];
-    char pesan[100];
-    int bintang = 0;
-    int pagar = 0;
-    fgets(kode, sizeof(kode), stdin);
-    fgets(pesan, sizeof(pesan), stdin);
+int main() {
+    char kode[200], pesan[200], hasil[200];
+    int i, bintang = 0, pagar = 0;
 
-    if(strlen(kode) == strlen(pesan)){
-        for (int i=0;i < strlen(kode) - 1;i++){
-            if(kode[i] == pesan[i]){
-                if (kode[i] == ' '){
-                    printf(" ");
-                }else{
-                    bintang++;
-                    printf("*");
-                }
-                
-            }else{
-                pagar++;
-                printf("#");
-            }
-        }
-        printf("\n* = %d",bintang);
-        printf("\n# = %d",pagar);
-        if(bintang >= pagar){
-            printf("\nPesan Asli");
-        }else{
-            printf("\nPesan Palsu");
-        }
+    bacaBaris(kode);
+    bacaBaris(pesan);
 
-    }else{
-        printf("Panjang kalimat berbeda, pesan palsu");
+    if (strlen(kode) != strlen(pesan)) {
+        printf("Panjang kalimat berbeda, pesan palsu\n");
+        return 0;
     }
 
+    for (i = 0; i < (int)strlen(kode); i++) {
+        if (kode[i] == pesan[i]) {
+            if (kode[i] == ' ') {
+                hasil[i] = ' ';
+            } else {
+                hasil[i] = '*';
+                bintang++;
+            }
+        } else {
+            hasil[i] = '#';
+            pagar++;
+        }
+    }
+    hasil[i] = '\0';
+
+    printf("%s\n", hasil);
+    printf("* = %d\n", bintang);
+    printf("# = %d\n", pagar);
+    if (bintang >= pagar) {
+        printf("Pesan Asli\n");
+    } else {
+        printf("Pesan Palsu\n");
+    }
     return 0;
 }
