@@ -1,54 +1,37 @@
 #include <stdio.h>
 
-int main(){
+int main() {
+    int n, i, j, k;
+    int A[50][50], B[50][50];
 
-    int ordo_matriks;
+    scanf("%d", &n);
 
-    scanf("%d", &ordo_matriks);
-    int matriks_A[ordo_matriks][ordo_matriks];
-    int matriks_B[ordo_matriks][ordo_matriks];
-    int matriks_hasil[ordo_matriks][ordo_matriks];
     printf("Matriks A\n");
-    for(int i = 0; i < ordo_matriks;i++){
-        int nilai;
-        for (int j = 0; j < ordo_matriks; j++)
-        {
-            scanf("%d", &nilai);
-            matriks_A[i][j] = nilai;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            scanf("%d", &A[i][j]);
         }
-        printf("");
     }
-
     printf("Matriks B\n");
-
-    for(int i = 0; i < ordo_matriks;i++){
-        int nilai;
-        for (int j = 0; j < ordo_matriks; j++)
-        {
-            scanf("%d", &nilai);
-            matriks_B[i][j] = nilai;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            scanf("%d", &B[i][j]);
         }
-        printf("");
     }
 
-    printf("\n\nMatriks AXB\n");
-    for (int i=0;i<ordo_matriks;i++){
-        for(int j = 0; j < ordo_matriks; j++){
-            int tambah = 0;
-            for (int k=0;k<ordo_matriks;k++){
-                int hasil = (matriks_A[i][k] * matriks_B[k][j]);
-                tambah = tambah + hasil;
+    printf("Matriks AXB\n");
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            int jumlah = 0;
+            for (k = 0; k < n; k++) {
+                jumlah += A[i][k] * B[k][j];
             }
-            matriks_hasil[i][j] = tambah;
-        }
-    }
-
-    for(int i = 0; i < ordo_matriks;i++){
-        int nilai;
-        for (int j = 0; j < ordo_matriks; j++)
-        {
-            printf("%d ",matriks_hasil[i][j]);
+            if (j > 0) {
+                printf(" ");
+            }
+            printf("%d", jumlah);
         }
         printf("\n");
     }
+    return 0;
 }
